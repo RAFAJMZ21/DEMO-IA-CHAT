@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; color: #1f2937; }
+    h1 { color: #1e40af; border-bottom: 2px solid #1e40af; padding-bottom: 8px; }
+    h2 { color: #374151; margin-top: 24px; }
+    .header { display: flex; justify-content: space-between; margin-bottom: 30px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+    .kpi { background: #f3f4f6; padding: 16px; border-radius: 8px; text-align: center; }
+    .kpi-value { font-size: 24px; font-weight: bold; color: #1e40af; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th, td { border: 1px solid #d1d5db; padding: 8px; text-align: left; }
+    th { background: #e5e7eb; }
+    .chart { text-align: center; margin: 20px 0; }
+    .chart img { max-width: 100%; }
+    .footer { margin-top: 40px; font-size: 12px; color: #6b7280; text-align: center; }
+    .conclusiones { background: #eff6ff; padding: 16px; border-radius: 8px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Reporte {{ tipo|title }} de Ventas</h1>
+      <p>Periodo: {{ fecha_inicio }} al {{ fecha_fin }}</p>
+    </div>
+    <div>
+      <strong>Chat Reportes IA</strong><br>
+      Generado: {{ fecha_generacion }}
+    </div>
+  </div>
+
+  <h2>Indicadores Clave (KPIs)</h2>
+  <div class="kpis">
+    <div class="kpi">
+      <div>Total Ventas</div>
+      <div class="kpi-value">${{ "%.2f"|format(kpis.total_ventas) }}</div>
+    </div>
+    <div class="kpi">
+      <div>Número de Ventas</div>
+      <div class="kpi-value">{{ kpis.num_ventas }}</div>
+    </div>
+    <div class="kpi">
+      <div>Ticket Promedio</div>
+      <div class="kpi-value">${{ "%.2f"|format(kpis.ticket_promedio) }}</div>
+    </div>
+  </div>
+
+  {% if chart_sucursales %}
+  <div class="chart">
+    <h2>Ventas por Sucursal</h2>
+    <img src="data:image/png;base64,{{ chart_sucursales }}" alt="Ventas por sucursal">
+  </div>
+  {% endif %}
+
+  {% if chart_metodos %}
+  <div class="chart">
+    <h2>Métodos de Pago</h2>
+    <img src="data:image/png;base64,{{ chart_metodos }}" alt="Métodos de pago">
+  </div>
+  {% endif %}
+
+  <h2>Top Productos</h2>
+  <table>
+    <thead><tr><th>Producto</th><th>Cantidad</th><th>Total</th></tr></thead>
+    <tbody>
+      {% for p in kpis.productos_top %}
+      <tr><td>{{ p.producto }}</td><td>{{ p.cantidad }}</td><td>${{ "%.2f"|format(p.total) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Ventas por Sucursal</h2>
+  <table>
+    <thead><tr><th>Sucursal</th><th>Ciudad</th><th>Ventas</th><th>Total</th></tr></thead>
+    <tbody>
+      {% for s in kpis.sucursales %}
+      <tr><td>{{ s.sucursal }}</td><td>{{ s.ciudad }}</td><td>{{ s.num_ventas }}</td><td>${{ "%.2f"|format(s.total_ventas) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if conclusiones %}
+  <div class="conclusiones">
+    <h2>Conclusiones Ejecutivas (IA)</h2>
+    <div>{{ conclusiones|safe }}</div>
+  </div>
+  {% endif %}
+
+  <div class="footer">
+    Documento confidencial — Chat Reportes IA — {{ fecha_generacion }}
+  </div>
+</body>
+</html>

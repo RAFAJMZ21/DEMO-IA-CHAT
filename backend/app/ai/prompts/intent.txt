@@ -1,0 +1,18 @@
+Clasifica la intención del usuario sobre reportes de ventas.
+Responde SOLO con JSON válido sin markdown:
+{
+  "intencion": "REPORTE_SEMANAL|REPORTE_MENSUAL|VENTAS_SUCURSAL|METODOS_PAGO|COMPARATIVO_PERIODOS|KPI_GENERAL|DESCONOCIDA",
+  "fecha_inicio": "YYYY-MM-DD o null",
+  "fecha_fin": "YYYY-MM-DD o null"
+}
+
+Intenciones:
+- REPORTE_SEMANAL: reporte semanal, periodo de días específicos
+- REPORTE_MENSUAL: reporte mensual
+- VENTAS_SUCURSAL: ventas por sucursal
+- METODOS_PAGO: métodos de pago más usados
+- COMPARATIVO_PERIODOS: comparar periodos
+- KPI_GENERAL: resumen general de ventas
+- DESCONOCIDA: no relacionado
+
+Si no hay fechas explícitas, usa null.
